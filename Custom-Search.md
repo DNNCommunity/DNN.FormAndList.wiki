@@ -35,11 +35,19 @@ Scan the XSL looking for the select statement that contains search code:
 
 ```
 <xsl:template match="/udt:UserDefinedTable">
-    <xsl:variable name="searchColumns" select="//udt:Fields[udt:Searchable='true']/udt:ValueColumn" />
+    <xsl:variable 
+           name="searchColumns" 
+           select="//udt:Fields[udt:Searchable='true']/udt:ValueColumn" />
     <xsl:if test="//udt:Fields[udt:Searchable='true']">
       <xsl:call-template name="SearchForm" />
     </xsl:if>
-    <xsl:variable name="currentData" select="udt:Data[contains(*[name()=$searchColumns][1],$search) or contains(*[name()=$searchColumns][2],$search) or contains(*[name()=$searchColumns][3],$search) or contains(*[name()=$searchColumns][4],$search) or contains(*[name()=$searchColumns][5],$search)]" />
+    <xsl:variable 
+      name="currentData" 
+      select="udt:Data[contains(*[name()=$searchColumns][1],$search) 
+       or contains(*[name()=$searchColumns][2],$search) 
+       or contains(*[name()=$searchColumns][3],$search) 
+       or contains(*[name()=$searchColumns][4],$search) 
+       or contains(*[name()=$searchColumns][5],$search)]" />
     <xsl:if test="$currentData">
       <table>
         <xsl:apply-templates select="$currentData" mode="list">
@@ -51,7 +59,9 @@ Scan the XSL looking for the select statement that contains search code:
 ... and edit the select statement, removing most of the code so that it looks like this:
 ```
 <xsl:template match="/udt:UserDefinedTable">
-    <xsl:variable name="searchColumns" select="//udt:Fields[udt:Searchable='true']/udt:ValueColumn" />
+    <xsl:variable 
+         name="searchColumns" 
+         select="//udt:Fields[udt:Searchable='true']/udt:ValueColumn" />
     <xsl:if test="//udt:Fields[udt:Searchable='true']">
       <xsl:call-template name="SearchForm" />
     </xsl:if>
