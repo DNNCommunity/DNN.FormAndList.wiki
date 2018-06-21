@@ -44,8 +44,6 @@ Form and List is a DotNetNuke (DNN) content module that allows you to define a t
 	* Add a Record
 	* Edit a Record
 	* Delete a Record
-	* Delete a Record
-	* Delete a Record
 * [Additional Information](Additional-Information)
 	* Errors and Omissions
 * Appdendix A: [Document History](Document-History)
